@@ -38,10 +38,12 @@ async function bootstrap(): Promise<void> {
     ],
   });
 
+  const enableSwagger = process.env.ENABLE_SWAGGER !== 'false';
+
   // ── Sécurité (Helmet + cookies HttpOnly) ──────────────────────────────────
   app.use(
     helmet({
-      contentSecurityPolicy: nodeEnv === 'production' ? undefined : false,
+      contentSecurityPolicy: enableSwagger ? false : undefined,
       crossOriginResourcePolicy: { policy: 'same-origin' },
     }),
   );
@@ -66,9 +68,6 @@ async function bootstrap(): Promise<void> {
   app.useGlobalFilters(new GlobalExceptionFilter());
 
   // ── Swagger / OpenAPI ─────────────────────────────────────────────────────
-  const enableSwagger =
-    process.env.ENABLE_SWAGGER !== 'false' && nodeEnv !== 'production';
-
   if (enableSwagger) {
     const swaggerConfig = new DocumentBuilder()
       .setTitle('Orateur API')
