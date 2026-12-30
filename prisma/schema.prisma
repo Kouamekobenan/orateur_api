@@ -1,0 +1,283 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum ProficiencyLevel {
+  bts_etudiant
+  professionnel
+  cadre
+}
+
+enum ThemeTopic {
+  reunion
+  expose
+  negociation
+  entretien
+}
+
+enum ThemeMode {
+  system
+  light
+  dark
+}
+
+enum WordRegister {
+  courant
+  soutenu
+  formel
+}
+
+enum WordRelationType {
+  synonyme
+  antonyme
+}
+
+enum WordSourceType {
+  ouvrage
+  video
+  autre
+  catalogue
+}
+
+enum WordStatus {
+  nouveau
+  en_cours
+  maitrise
+}
+
+enum SessionItemType {
+  nouveau
+  revision
+}
+
+enum ReviewRating {
+  again
+  hard
+  good
+  easy
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String
+  role         UserRole @default(USER)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  preferences      Preference?
+  refreshTokens    RefreshToken[]
+  createdWords     Word[]            @relation("UserCreatedWords")
+  userWords        UserWord[]
+  sessions         Session[]
+  practiceAttempts PracticeAttempt[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model Preference {
+  userId              String           @id @map("user_id")
+  level               ProficiencyLevel @default(professionnel)
+  sessionDays         Int[]            @default([1, 3, 5]) @map("session_days")
+  themes              ThemeTopic[]     @default([reunion, expose])
+  timezone            String           @default("Europe/Paris")
+  themeMode           ThemeMode        @default(system) @map("theme_mode")
+  onboardingCompleted Boolean          @default(false) @map("onboarding_completed")
+  updatedAt           DateTime         @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("preferences")
+}
+
+model Word {
+  id              String            @id @default(uuid())
+  lemma           String
+  normalizedLemma String            @map("normalized_lemma")
+  partOfSpeech    String            @map("part_of_speech")
+  register        WordRegister      @default(soutenu)
+  level           ProficiencyLevel?
+  frequency       Float?
+  source          String?
+  licence         String?
+  isPublished     Boolean           @default(true) @map("is_published")
+  createdBy       String?           @map("created_by")
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+
+  author      User?          @relation("UserCreatedWords", fields: [createdBy], references: [id], onDelete: Cascade)
+  definitions Definition[]
+  examples    Example[]
+  relations   WordRelation[]
+  themes      WordTheme[]
+  userWords   UserWord[]
+
+  @@index([lemma])
+  @@index([normalizedLemma])
+  @@index([createdBy])
+  @@map("words")
+}
+
+model Definition {
+  id       String @id @default(uuid())
+  wordId   String @map("word_id")
+  text     String
+  position Int    @default(0)
+
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@index([wordId, position])
+  @@map("definitions")
+}
+
+model Example {
+  id      String  @id @default(uuid())
+  wordId  String  @map("word_id")
+  text    String
+  source  String?
+  licence String?
+  author  String?
+
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@index([wordId])
+  @@map("examples")
+}
+
+model WordRelation {
+  id     String           @id @default(uuid())
+  wordId String           @map("word_id")
+  type   WordRelationType
+  value  String
+
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@unique([wordId, type, value])
+  @@map("word_relations")
+}
+
+model WordTheme {
+  wordId String     @map("word_id")
+  theme  ThemeTopic
+
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@id([wordId, theme])
+  @@map("word_themes")
+}
+
+model UserWord {
+  id              String         @id @default(uuid())
+  userId          String         @map("user_id")
+  wordId          String         @map("word_id")
+  status          WordStatus     @default(nouveau)
+  isFavorite      Boolean        @default(false) @map("is_favorite")
+  isCustom        Boolean        @default(false) @map("is_custom")
+  contextSentence String         @default("") @map("context_sentence")
+  sourceType      WordSourceType @default(catalogue) @map("source_type")
+  contextSource   String?        @map("context_source")
+  fsrsState       Json           @map("fsrs_state")
+  dueAt           DateTime       @map("due_at")
+  practiceCount   Int            @default(0) @map("practice_count")
+  lastPracticedAt DateTime?      @map("last_practiced_at")
+  addedAt         DateTime       @default(now()) @map("added_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word             Word              @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  sessionItems     SessionItem[]
+  reviews          Review[]
+  practiceAttempts PracticeAttempt[]
+
+  @@unique([userId, wordId])
+  @@index([userId, dueAt])
+  @@index([userId, isFavorite])
+  @@map("user_words")
+}
+
+model Session {
+  id              String    @id @default(uuid())
+  userId          String    @map("user_id")
+  date            String
+  durationMinutes Int       @default(0) @map("duration_minutes")
+  completedAt     DateTime? @map("completed_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items   SessionItem[]
+  reviews Review[]
+
+  @@unique([userId, date])
+  @@index([userId, completedAt])
+  @@map("sessions")
+}
+
+model SessionItem {
+  sessionId  String          @map("session_id")
+  userWordId String          @map("user_word_id")
+  type       SessionItemType
+  position   Int             @default(0)
+
+  session  Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userWord UserWord @relation(fields: [userWordId], references: [id], onDelete: Cascade)
+
+  @@id([sessionId, userWordId])
+  @@map("session_items")
+}
+
+model Review {
+  id         String       @id @default(uuid())
+  sessionId  String?      @map("session_id")
+  userWordId String       @map("user_word_id")
+  rating     ReviewRating
+  reviewedAt DateTime     @default(now()) @map("reviewed_at")
+
+  session  Session? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  userWord UserWord @relation(fields: [userWordId], references: [id], onDelete: Cascade)
+
+  @@index([userWordId, reviewedAt])
+  @@index([sessionId])
+  @@map("reviews")
+}
+
+model PracticeAttempt {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  userWordId String   @map("user_word_id")
+  sentence   String
+  feedback   Json?
+  isCorrect  Boolean? @map("is_correct")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userWord UserWord @relation(fields: [userWordId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userWordId, isCorrect])
+  @@map("practice_attempts")
+}

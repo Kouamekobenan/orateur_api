@@ -1,0 +1,238 @@
+[
+  {
+    "lemma": "Pérenniser",
+    "partOfSpeech": "verbe transitif",
+    "register": "soutenu",
+    "level": "professionnel",
+    "frequency": 12.4,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Faire durer dans le temps, rendre stable et durable une organisation, un partenariat ou un résultat."
+    ],
+    "examples": [
+      {
+        "text": "Nous devons pérenniser cette méthode de suivi afin qu'elle survive aux changements d'équipe.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      },
+      {
+        "text": "Ce contrat pluriannuel permet de pérenniser notre relation avec le fournisseur.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["consolider", "stabiliser", "maintenir"],
+    "antonyms": ["fragiliser", "interrompre", "abandonner"],
+    "topics": ["reunion", "negociation"]
+  },
+  {
+    "lemma": "Corroborer",
+    "partOfSpeech": "verbe transitif",
+    "register": "soutenu",
+    "level": "professionnel",
+    "frequency": 8.9,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Appuyer, confirmer une hypothèse ou un constat par de nouveaux éléments ou des preuves."
+    ],
+    "examples": [
+      {
+        "text": "Les retours clients corroborent notre analyse sur la lenteur du parcours d'inscription.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["confirmer", "étayer", "valider"],
+    "antonyms": ["infirmer", "contredire", "réfuter"],
+    "topics": ["expose", "reunion"]
+  },
+  {
+    "lemma": "Arbitrer",
+    "partOfSpeech": "verbe transitif",
+    "register": "courant",
+    "level": "bts_etudiant",
+    "frequency": 22.1,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Trancher entre plusieurs options ou priorités concurrentes en pesant les avantages et les risques."
+    ],
+    "examples": [
+      {
+        "text": "Il nous faut arbitrer entre le respect strict de la date et l'ajout de cette fonctionnalité.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["trancher", "décider", "départager"],
+    "antonyms": ["tergiverser", "ajourner"],
+    "topics": ["reunion", "negociation"]
+  },
+  {
+    "lemma": "Nuancer",
+    "partOfSpeech": "verbe transitif",
+    "register": "courant",
+    "level": "bts_etudiant",
+    "frequency": 19.5,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Apporter des précisions ou des réserves pour rendre un jugement plus mesuré et plus juste."
+    ],
+    "examples": [
+      {
+        "text": "Je souhaiterais nuancer ce constat : la baisse concerne surtout le premier trimestre.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["modérer", "tempérer", "préciser"],
+    "antonyms": ["caricaturer", "exagérer"],
+    "topics": ["reunion", "entretien", "negociation"]
+  },
+  {
+    "lemma": "Étayer",
+    "partOfSpeech": "verbe transitif",
+    "register": "soutenu",
+    "level": "professionnel",
+    "frequency": 11.2,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Soutenir un raisonnement ou une proposition à l'aide de faits, de chiffres ou d'exemples solides."
+    ],
+    "examples": [
+      {
+        "text": "Elle a étayé sa demande de budget par une étude comparative détaillée.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["appuyer", "argumenter", "documenter"],
+    "antonyms": ["affaiblir"],
+    "topics": ["expose", "entretien", "negociation"]
+  },
+  {
+    "lemma": "Pallier",
+    "partOfSpeech": "verbe transitif direct",
+    "register": "soutenu",
+    "level": "professionnel",
+    "frequency": 14.3,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Remédier provisoirement ou compenser un manque, une insuffisance ou une difficulté (construction directe : pallier un manque)."
+    ],
+    "examples": [
+      {
+        "text": "Ce recrutement temporaire permettra de pallier l'absence du responsable produit.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["compenser", "combler", "remédier"],
+    "antonyms": ["aggraver", "accentuer"],
+    "topics": ["reunion", "negociation"]
+  },
+  {
+    "lemma": "Pragmatique",
+    "partOfSpeech": "adjectif",
+    "register": "courant",
+    "level": "bts_etudiant",
+    "frequency": 25.0,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Qui privilégie l'action concrète, l'efficacité et l'adaptation aux réalités du terrain plutôt que la théorie pure."
+    ],
+    "examples": [
+      {
+        "text": "Adoptons une approche pragmatique : commençons par traiter les trois incidents les plus fréquents.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["réaliste", "concret", "opérationnel"],
+    "antonyms": ["théorique", "dogmatique"],
+    "topics": ["reunion", "entretien"]
+  },
+  {
+    "lemma": "Fédérer",
+    "partOfSpeech": "verbe transitif",
+    "register": "soutenu",
+    "level": "cadre",
+    "frequency": 16.8,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Rassembler des personnes, des équipes ou des partenaires autour d'un objectif ou d'un projet commun."
+    ],
+    "examples": [
+      {
+        "text": "Son exposé clair a permis de fédérer les équipes techniques et commerciales autour de la feuille de route.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["rassembler", "mobiliser", "unir"],
+    "antonyms": ["diviser", "cliver"],
+    "topics": ["expose", "reunion", "entretien"]
+  },
+  {
+    "lemma": "Parachever",
+    "partOfSpeech": "verbe transitif",
+    "register": "formel",
+    "level": "cadre",
+    "frequency": 5.4,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Achever avec soin, mener jusqu'à son degré de perfection final."
+    ],
+    "examples": [
+      {
+        "text": "Cette dernière relecture permettra de parachever le dossier avant sa remise au comité.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["peaufiner", "finaliser", "accomplir"],
+    "antonyms": ["bâcler", "ébaucher"],
+    "topics": ["expose", "negociation"]
+  },
+  {
+    "lemma": "Circumscrire",
+    "partOfSpeech": "verbe transitif",
+    "register": "formel",
+    "level": "cadre",
+    "frequency": 6.1,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Délimiter avec précision un périmètre, un problème ou un sujet pour éviter les débordements."
+    ],
+    "examples": [
+      {
+        "text": "Commençons par circonscrire l'incident afin d'isoler les services réellement impactés.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["délimiter", "borner", "cadrer"],
+    "antonyms": ["étendre", "élargir"],
+    "topics": ["reunion", "negociation"]
+  }
+]
