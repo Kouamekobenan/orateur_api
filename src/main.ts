@@ -20,14 +20,21 @@ async function bootstrap(): Promise<void> {
   const nodeEnv = configService.get('NODE_ENV', { infer: true });
   const port = configService.get('PORT', { infer: true });
   const corsOriginRaw = configService.get('CORS_ORIGIN', { infer: true });
-  const allowedOrigins = corsOriginRaw
+  const defaultAllowedOrigins = [
+    'http://localhost:3000',
+    'https://bookingfrontend-silk.vercel.app',
+  ];
+  const envOrigins = corsOriginRaw
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
+  const allowedOrigins = Array.from(
+    new Set([...defaultAllowedOrigins, ...envOrigins]),
+  );
 
   // ── CORS (avant Helmet pour garantir les en-têtes sur GET + OPTIONS preflight) ──
   app.enableCors({
-    origin: allowedOrigins.length <= 1 ? allowedOrigins[0] : allowedOrigins,
+    origin: allowedOrigins,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: [
@@ -124,7 +131,7 @@ async function bootstrap(): Promise<void> {
   if (enableSwagger) {
     console.log(`📚 Swagger disponible sur http://localhost:${port}/docs`);
   }
-  console.log(`🌐 CORS autorisé :        ${corsOriginRaw}\n`);
+  console.log(`🌐 CORS autorisé :        ${allowedOrigins.join(', ')}\n`);
 }
 
 await bootstrap();
