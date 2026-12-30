@@ -5,7 +5,7 @@
     "dockerfilePath": "Dockerfile"
   },
   "deploy": {
-    "startCommand": "sh -c './node_modules/.bin/prisma migrate deploy && node dist/main.js'",
+    "startCommand": "sh -c './node_modules/.bin/prisma migrate deploy && node scripts/import-dictionary.ts --mode=starter && node dist/main.js'",
     "healthcheckPath": "/api/v1/health",
     "healthcheckTimeout": 60,
     "restartPolicyType": "ON_FAILURE",

@@ -251,6 +251,19 @@ function createSessionE2EStore() {
       sessions.push(session);
       return session;
     },
+    async addItemsToSession(sessionId, items) {
+      const session = sessions.find((s) => s.id === sessionId)!;
+      session.items.push(
+        ...items.map((item) => ({
+          sessionId,
+          userWordId: item.userWordId,
+          type: item.type,
+          position: item.position,
+          userWord: userWords.find((uw) => uw.id === item.userWordId)!,
+        })),
+      );
+      return session;
+    },
     async addReview(data: AddSessionReviewData) {
       const session = sessions.find((s) => s.id === data.sessionId)!;
       const uw = userWords.find((u) => u.id === data.userWordId)!;

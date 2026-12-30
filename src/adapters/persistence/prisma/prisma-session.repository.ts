@@ -128,6 +128,28 @@ export class PrismaSessionRepository implements SessionRepository {
     return toDomainSession(record);
   }
 
+  async addItemsToSession(
+    sessionId: string,
+    items: CreateSessionData['items'],
+  ): Promise<LearningSession> {
+    if (items.length > 0) {
+      await this.prisma.sessionItem.createMany({
+        data: items.map((item) => ({
+          sessionId,
+          userWordId: item.userWordId,
+          type: item.type,
+          position: item.position,
+        })),
+        skipDuplicates: true,
+      });
+    }
+    const record = await this.prisma.session.findUniqueOrThrow({
+      where: { id: sessionId },
+      include: SESSION_INCLUDE,
+    });
+    return toDomainSession(record);
+  }
+
   async addReview(data: AddSessionReviewData): Promise<SessionReview> {
     const rev = await this.prisma.review.create({
       data: {

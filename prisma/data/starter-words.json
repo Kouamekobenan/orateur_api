@@ -234,5 +234,235 @@
     "synonyms": ["délimiter", "borner", "cadrer"],
     "antonyms": ["étendre", "élargir"],
     "topics": ["reunion", "negociation"]
+  },
+  {
+    "lemma": "Pertinent",
+    "partOfSpeech": "adjectif",
+    "register": "courant",
+    "level": "bts_etudiant",
+    "frequency": 28.4,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Qui convient exactement au sujet traité, qui tombe juste et fait avancer la réflexion."
+    ],
+    "examples": [
+      {
+        "text": "Votre remarque sur les délais de validation est particulièrement pertinente pour ce dossier.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["juste", "approprié", "judicieux"],
+    "antonyms": ["hors sujet", "inapproprié"],
+    "topics": ["reunion", "expose", "entretien"]
+  },
+  {
+    "lemma": "Synthétiser",
+    "partOfSpeech": "verbe transitif",
+    "register": "courant",
+    "level": "bts_etudiant",
+    "frequency": 21.0,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Rassembler l'essentiel de plusieurs idées ou données en un exposé clair et concis."
+    ],
+    "examples": [
+      {
+        "text": "Avant de clore la réunion, permettez-moi de synthétiser les trois décisions actées.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["résumer", "condenser", "récapituler"],
+    "antonyms": ["développer", "s'étendre"],
+    "topics": ["reunion", "expose"]
+  },
+  {
+    "lemma": "Consolider",
+    "partOfSpeech": "verbe transitif",
+    "register": "courant",
+    "level": "professionnel",
+    "frequency": 18.7,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Rendre plus solide, plus fiable ou plus durable ; regrouper des données issues de plusieurs sources."
+    ],
+    "examples": [
+      {
+        "text": "Nous devons consolider nos résultats du semestre avant de les présenter au comité.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["renforcer", "affermir", "regrouper"],
+    "antonyms": ["fragiliser", "disperser"],
+    "topics": ["reunion", "expose", "negociation"]
+  },
+  {
+    "lemma": "Inhérent",
+    "partOfSpeech": "adjectif",
+    "register": "soutenu",
+    "level": "professionnel",
+    "frequency": 10.5,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Qui est inséparablement lié à la nature même d'une situation, d'un projet ou d'un risque."
+    ],
+    "examples": [
+      {
+        "text": "Ce degré d'incertitude est inhérent à tout lancement sur un nouveau marché.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["intrinsèque", "indissociable", "propre à"],
+    "antonyms": ["extérieur", "accessoire"],
+    "topics": ["expose", "negociation"]
+  },
+  {
+    "lemma": "Entériner",
+    "partOfSpeech": "verbe transitif",
+    "register": "formel",
+    "level": "cadre",
+    "frequency": 7.8,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Valider officiellement et définitivement une décision, un accord ou un choix déjà arrêté."
+    ],
+    "examples": [
+      {
+        "text": "Le comité de direction a entériné la nouvelle feuille de route pour le second semestre.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["valider", "ratifier", "officialiser"],
+    "antonyms": ["invalider", "rejeter", "annuler"],
+    "topics": ["reunion", "negociation"]
+  },
+  {
+    "lemma": "Diligenter",
+    "partOfSpeech": "verbe transitif",
+    "register": "formel",
+    "level": "cadre",
+    "frequency": 4.9,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Mener ou lancer rapidement et avec soin une enquête, un audit ou une démarche."
+    ],
+    "examples": [
+      {
+        "text": "La direction a décidé de diligenter un audit technique afin d'identifier la cause racine.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["accélérer", "engager rapidement", "conduire"],
+    "antonyms": ["retarder", "différer"],
+    "topics": ["reunion", "negociation"]
+  },
+  {
+    "lemma": "Aplanir",
+    "partOfSpeech": "verbe transitif",
+    "register": "soutenu",
+    "level": "professionnel",
+    "frequency": 8.2,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Supprimer ou atténuer des difficultés, des divergences ou des obstacles dans une discussion."
+    ],
+    "examples": [
+      {
+        "text": "Cet échange en amont nous a permis d'aplanir les derniers désaccords avant la signature.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["résoudre", "lever", "dissiper"],
+    "antonyms": ["compliquer", "envenimer"],
+    "topics": ["negociation", "reunion"]
+  },
+  {
+    "lemma": "Écueil",
+    "partOfSpeech": "nom masculin",
+    "register": "soutenu",
+    "level": "professionnel",
+    "frequency": 9.1,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Obstacle caché ou piège dangereux qu'il faut éviter pour réussir un projet ou une prise de parole."
+    ],
+    "examples": [
+      {
+        "text": "Le principal écueil de cette présentation serait de noyer l'auditoire sous trop de chiffres.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["piège", "obstacle", "difficulté"],
+    "antonyms": ["atout", "facilité"],
+    "topics": ["expose", "entretien", "negociation"]
+  },
+  {
+    "lemma": "Tergiverser",
+    "partOfSpeech": "verbe intransitif",
+    "register": "soutenu",
+    "level": "cadre",
+    "frequency": 6.4,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Hésiter longuement, multiplier les détours pour éviter de prendre une décision franche."
+    ],
+    "examples": [
+      {
+        "text": "Nous ne pouvons plus tergiverser : le client attend notre réponse définitive ce soir.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["atermoyer", "hésiter", "louvoyer"],
+    "antonyms": ["trancher", "arbitrer", "décider"],
+    "topics": ["reunion", "negociation"]
+  },
+  {
+    "lemma": "Transposer",
+    "partOfSpeech": "verbe transitif",
+    "register": "courant",
+    "level": "bts_etudiant",
+    "frequency": 13.6,
+    "source": "Orateur / Wiktionnaire",
+    "licence": "CC BY-SA 4.0",
+    "definitions": [
+      "Adapter une méthode, une expérience ou une solution d'un contexte à un autre."
+    ],
+    "examples": [
+      {
+        "text": "En entretien, montrez comment vous pouvez transposer vos acquis de stage à ce poste.",
+        "source": "Orateur",
+        "licence": "CC BY-SA 4.0",
+        "author": "Équipe Orateur"
+      }
+    ],
+    "synonyms": ["adapter", "transférer", "appliquer"],
+    "antonyms": ["figé", "confiner"],
+    "topics": ["entretien", "expose"]
   }
 ]

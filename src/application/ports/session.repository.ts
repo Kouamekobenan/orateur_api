@@ -35,6 +35,10 @@ export interface SessionRepository {
   ): Promise<LearningSession | null>;
   findCompletedByUser(userId: string): Promise<LearningSession[]>;
   createSession(data: CreateSessionData): Promise<LearningSession>;
+  addItemsToSession(
+    sessionId: string,
+    items: CreateSessionItemData[],
+  ): Promise<LearningSession>;
   addReview(data: AddSessionReviewData): Promise<SessionReview>;
   completeSession(
     sessionId: string,

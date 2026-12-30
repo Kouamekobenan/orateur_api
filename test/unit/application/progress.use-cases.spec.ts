@@ -141,6 +141,9 @@ describe('Progress & Dashboard use cases', () => {
     async createSession() {
       throw new Error('unused');
     },
+    async addItemsToSession() {
+      throw new Error('unused');
+    },
     async addReview() {
       throw new Error('unused');
     },

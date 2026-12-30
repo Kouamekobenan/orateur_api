@@ -207,6 +207,19 @@ function createSessionTestEnv() {
       sessions.push(session);
       return session;
     },
+    async addItemsToSession(sessionId, items) {
+      const session = sessions.find((s) => s.id === sessionId)!;
+      session.items.push(
+        ...items.map((i) => ({
+          sessionId,
+          userWordId: i.userWordId,
+          type: i.type,
+          position: i.position,
+          userWord: userWords.find((uw) => uw.id === i.userWordId)!,
+        })),
+      );
+      return session;
+    },
     async addReview(data: AddSessionReviewData) {
       const session = sessions.find((s) => s.id === data.sessionId)!;
       const uw = userWords.find((u) => u.id === data.userWordId)!;

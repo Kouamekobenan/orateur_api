@@ -43,7 +43,10 @@ export class GetTodaySessionUseCase {
       userId,
       today,
     );
-    if (existing) {
+    if (
+      existing &&
+      (existing.completedAt !== null || existing.items.length > 0)
+    ) {
       return existing;
     }
 
@@ -103,6 +106,10 @@ export class GetTodaySessionUseCase {
         position: selectedNew.length + index,
       })),
     ];
+
+    if (existing) {
+      return this.sessionRepository.addItemsToSession(existing.id, items);
+    }
 
     return this.sessionRepository.createSession({
       userId,
